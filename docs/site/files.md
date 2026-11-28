@@ -48,6 +48,27 @@ per dynamic route (`/products/:slug`) serves every URL.
 | `document` | The page HTML file (`document.json`): the site's code items — SEO, meta, structured data, HTML, CSS, JS, scripts, crawler text, functions — for every page or chosen paths, in the page's HTML or the browser — [page-html.md](page-html.md). |
 | `prefetch` | `hover` (default) · `visible` · `off` — [data.md](data.md#loading-ahead). |
 | `files` | Published snapshots only: path → content hash. |
+| `parts` | `parts.json` — what each page loads (below). Written by the builder. |
+
+## Parts — what each page loads
+
+Written by the builder on Save (`options.release`), or by a host with `buildParts(files, release, css)`
+(`@synui/builder`). Never edited by hand.
+
+```json
+{ "synui": "<version>",
+  "base": { "css": "parts/base.css?v=1x2y", "sum": "…", "fonts": ["latin"] },
+  "views": {
+    "layouts/main.json": { "sum": "…", "css": "parts/layouts-main.css?v=…", "blocks": ["Logo", "NavMenu"] },
+    "pages/home.json": { "sum": "…", "css": "parts/pages-home.css?v=…", "blocks": ["ProductCard"], "fonts": ["bengali"] } } }
+```
+
+- `base` holds what every page shows with; a layout's file what its pages share; a page's file only its own. A
+  style two pages use moves up to what they both sit in, so none is written or loaded twice.
+- A page's `blocks` and `fonts` leave out its layout's.
+- `sum` is of what the entry was cut from (the view, its script and custom blocks; for the base, the site's
+  scripts and page HTML file). One that doesn't match, or a `synui` that isn't the renderer's version, makes the
+  page load the release's whole stylesheet.
 
 ## A page file
 

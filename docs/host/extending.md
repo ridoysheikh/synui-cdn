@@ -29,6 +29,10 @@ Register blocks before the first render (import the file at your entry) — in t
 **and** in the app hosting the builder, so the canvas knows them too. Ship custom blocks as
 their own module importing only `@synui/renderer`.
 
+SynUI's own blocks are loaded when a page uses them, so `getBlock("Button")` answers only after that:
+`await loadBlocks(["Button"])` (or `loadAllBlocks()`) first. A block you define keeps its name — SynUI's own never
+replaces it, whenever its code arrives.
+
 ## `BlockDef`
 
 | Field | What |

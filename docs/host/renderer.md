@@ -73,7 +73,12 @@ one goes to your API, which holds it.
 1. `manifest.json`, the theme, the CSS, the registry, the icons and site scripts.
 2. On each visit: the page's JSON, its script and custom blocks, then its
    `data` ([../site/data.md](../site/data.md)). Layouts load once and stay mounted.
-3. Linked pages load ahead on hover (`manifest.prefetch`).
+3. Linked pages load ahead on hover (`manifest.prefetch`) — their data, blocks and styles.
+
+**Blocks** are fetched when a view uses them (your bundler splits them into files of their own), and a menu's
+list, a dialog, the full-screen picture view and toasts when first used. **Styles:** with the npm package, import
+`styles.css`. With `options.release` (a release folder's URL — the CDN script sets its own) link none: the
+renderer loads the site's parts page by page, or the release's whole stylesheet ([cdn.md](cdn.md#what-loads-and-when)).
 
 The `<title>`, description and social image come from the route and page SEO;
 redirects run before the page loads.
@@ -111,7 +116,8 @@ with its query), `vars` (the renderer's `options.vars`: what `{{ site.* }}` read
 the address this site answers on, when one site folder serves several domains), `files` (site files already in
 hand), `timeout` (ms to wait for one API answer or function, default 3000), `runFunctions` (run the site's
 `function` items here — they run with your server's access, so only for sites whose code you trust; off, they're
-skipped and named in `problems`). It finds the route, reads the manifest, the page
+skipped and named in `problems`), `release` (the SynUI release folder the page runs: the head then names the
+page's stylesheets, fonts and scripts). It finds the route, reads the manifest, the page
 HTML file and the page's file, loads only the data the bindings read — the page's own calls and site-wide
 states loaded from an API, the same the browser makes — and answers:
 

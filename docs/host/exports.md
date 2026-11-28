@@ -12,7 +12,7 @@ Two packages, ES modules with types.
 | `@synui/builder` | `SynUIBuilder(config)` and the headless tools (checks, libraries, forms from endpoints, `blockCatalog`). **Private.** |
 | `@synui/builder/styles.css` | The site's stylesheet plus the builder's own classes. |
 
-The CDN script (`synui.js`) puts the same `SynUI` on `window` ([cdn.md](cdn.md)).
+The CDN script (`synui.js`) puts the same `SynUI` on `window` and loads the rest as needed ([cdn.md](cdn.md)).
 
 ## `@synui/renderer/core` (also from `@synui/renderer`)
 
@@ -23,6 +23,7 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` ([cdn.md](cdn.md))
 | `REGISTRY_PATH`, `STEP_LABEL`, `pathParams`, `endpointParams`, `schemaPaths`, `schemaAt`, `deref`, `inferSchema`, `mergeSchema`, `bodyFromSchema` | Registry helpers | [site/api-registry.md](../site/api-registry.md) |
 | `siteInfo(manifest, vars?)` | What `{{ site.* }}` reads | [site/files.md](../site/files.md) |
 | `SiteSource`, `HttpSource`, `MemorySource`, `loadAllFiles`, `scriptPathFor`, `blockPath`, `SITE_VERSION`, `versionProblem` | Reading site files | [renderer.md](renderer.md#sources--for-tools) |
+| `PARTS_PATH`, `PartsMap`, `Release`, `FontKey`, `checksum`, `viewSum`, `baseSum`, `classTokens`, `readCustomBlocks` | A site's parts and a release's list | [site/files.md](../site/files.md#parts--what-each-page-loads) |
 | `pageDocument`, `PageDocumentConfig`, `PageDocument` | One address's page HTML on the server: status, redirect, title, SEO tags, structured data, code | [renderer.md](renderer.md#every-pages-html) |
 | `writeDocument`, `documentCode`, `DocumentParts` | Write those parts into the HTML you send (or the older inline `manifest.document`) | [renderer.md](renderer.md#every-pages-html) |
 | `codeItems`, `itemMatch`, `runsIn`, `itemHtml`, `itemPlace`, `pageSeo`, `seoTags`, `metaAttr`, `jsonldText`, `outputItems`, `runFunction`, `functionContext`, `reads`, `PageSeo`, `FunctionOutput` | The site's code items: all of them (older forms read in), which hold where, their HTML, the SEO worked out for a page, functions | [site/page-html.md](../site/page-html.md) |
@@ -41,8 +42,9 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` ([cdn.md](cdn.md))
 | `BLOCK_KINDS`, `KIND_DESCRIPTION`, `BlockKind` | Block kinds | [extending.md](extending.md) |
 | `styleClasses`, `STYLE_OPTIONS` | Style settings → classes; every option | [site/styles.md](../site/styles.md) |
 | `useRuntime`, `usePage`, `NodeList`, `NodeView`, `useForm`, `useFormField`, `FormState` | For code blocks (`defineBlock`) | [extending.md](extending.md) |
+| `loadBlocks`, `loadAllBlocks` | Fetch built-in blocks' code before reading them | [extending.md](extending.md) |
 
-Importing it registers every built-in block.
+Built-in blocks register as their code is loaded: when a page uses them, or with `loadBlocks`.
 
 ## `@synui/renderer/ui`
 
@@ -66,6 +68,7 @@ canvas iframe), plus `cn`. shadcn components on Radix.
 | `Only`, `PageRule`, `Limits`, `limitsFor` | `options.only` and `options.rules`: what the builder offers, per page | [builder.md](builder.md) |
 | `SaveHook`, `PublishHook`, `PublishResult` | `onSave` and `onPublish` | [builder.md](builder.md) |
 | `lockedParts`, `brokenLocks`, `lockBreaks`, `sealLocks`, `lockAt` | Locked parts | [site/locked.md](../site/locked.md) |
+| `buildParts(files, release, css)` | A site's parts, for a host that writes sites without the builder | [site/files.md](../site/files.md#parts--what-each-page-loads) |
 | `formFromEndpoint` | A Form block with field blocks from an endpoint's body schema | [site/forms.md](../site/forms.md) |
 | `blockCatalog()` | Every block, field, style option and step as data (for AI) | [site/blocks.md](../site/blocks.md) |
 
