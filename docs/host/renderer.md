@@ -52,13 +52,13 @@ with; `site.version` the renderer's version.
 
 ## Where everything comes from
 
-The **manifest names every file** the site has — theme, CSS, scripts, layouts, components, forms, the API
+The **manifest names every file** the site has — theme, CSS, scripts, layouts, custom blocks, the API
 registry, icons — and every route names its page ([../site/files.md](../site/files.md)). So `baseURL` and the
 manifest are all the renderer needs:
 
 | Need | From |
 | --- | --- |
-| Pages, layouts, components, forms | the files the manifest names |
+| Pages, layouts, custom blocks | the files the manifest names |
 | Data | the site's API registry — page `data`, form `submit`, button steps ([../site/api-registry.md](../site/api-registry.md)) |
 | `{{ site.name }}`, `site.locale`, `site.currency`, `site.timezone`, `site.logo`, `site.nav` | the manifest |
 | `{{ site.anything }}` | the manifest's `vars`, then `options.vars` |
@@ -71,7 +71,7 @@ one goes to your API, which holds it.
 ## What loads when
 
 1. `manifest.json`, the theme, the CSS, the registry, the icons and site scripts.
-2. On each visit: the page's JSON, its script, its forms and components, then its
+2. On each visit: the page's JSON, its script and custom blocks, then its
    `data` ([../site/data.md](../site/data.md)). Layouts load once and stay mounted.
 3. Linked pages load ahead on hover (`manifest.prefetch`).
 
@@ -134,6 +134,12 @@ Answers with `keep` (or a state key's `ttl`) are kept in the server's memory tha
 per address as your traffic needs. The site in the browser keeps the first page's tags and writes its own from
 the next page on. The test app's server does all of this for the preview, with real statuses
 (`test-preview/site-document.ts`).
+
+## Conformance cases
+
+A host that writes pages or reads bindings in another language checks its copy against the cases in the package's
+`conformance/` folder: `bindings.json` (bindings, conditions, route patterns) and `page-document/<name>/`
+(`files.json`, and `case.json` with the status and text each address must produce).
 
 ## Security
 

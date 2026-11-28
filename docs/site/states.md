@@ -9,7 +9,7 @@ something else — see [theme.md](theme.md).)
 | Declared in | `manifest.state` | the page's `state` |
 | Read as | `{{ global.cart.items }}` | `{{ state.filters.size }}` |
 | Lives | across pages (and visits, if remembered) | while the page is open |
-| Builder | States panel (left) | Page data & state (right) |
+| Builder | States panel (left) | the page's Data tab (right) |
 
 ## Values of any shape
 
@@ -68,13 +68,6 @@ A list in site-wide state, remembered between visits:
 The same works for compare, followed topics, liked posts, recently viewed (`push` with `max`) — any
 number of lists, each one key.
 
-## Actions
-
-Named lists of steps — `addToWishlist`, `setLanguage`, `signIn` — run from any button, form or
-event with **Run an action** (`{ "do": "flow", "flow": "signIn", "input": { … } }`). They take
-values (`{{ input.x }}` inside), change the state, call APIs and run other actions. They are
-kept in the registry as `flows` ([steps.md](steps.md#actions)) and edited in States → Actions.
-
 ## Site-wide key options
 
 ```json
@@ -100,6 +93,8 @@ A Dialog, Sheet or Dropdown with `state` set is open exactly while that key is t
 see [overlays.md](overlays.md#tied-to-a-site-wide-key).
 
 ## In the builder
+
+Shared values are under **Data** on the left; a page's own state is in the **Page** tab on the right.
 
 Each key shows its value on the canvas right now when it differs (change it to try a case
 without saving), the blocks using it, and keys that blocks read but nothing sets ("Used, not set

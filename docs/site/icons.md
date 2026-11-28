@@ -4,7 +4,7 @@ Any [Iconify](https://icon-sets.iconify.design/) icon, named `set:name`:
 `lucide:truck`, `tabler:heart`, `logos:visa`, `circle-flags:bd`, `fluent-emoji:gift`.
 
 Used by the `Icon` block, buttons (`icon`, `iconAt`), dropdowns, menu items, floating
-buttons, carousel arrows, the close control, and component inputs of kind `icon`.
+buttons, carousel arrows, the close control, and custom block settings of kind `icon`.
 
 ## `icons.json`
 

@@ -1,8 +1,10 @@
 # Style settings
 
 A block's `style` picks from fixed scales, so a site never needs a Tailwind rebuild.
-Each block kind offers only the settings that fit it (its style set), and the Style tab
-shows them in groups.
+Each block kind offers only the settings that fit it (its style set), and the Design tab
+shows them in groups. A block's settings are its own: a container offers no text settings
+for what's inside, and a block drops a control one of its own settings covers (`without` —
+a picture's Shape). `tone` / `color` on a container is the text colour that goes with its own background.
 
 ```json
 "style": {
@@ -20,9 +22,8 @@ shadow, width, min height and text size also take a CSS variable: `"--section-pa
 | Group | Settings |
 | --- | --- |
 | **Layout** (what's inside) | `display` (flex · grid · block · inline-flex · inline), `direction` (row · column · row-mobile-column · row-reverse · column-reverse), `wrap`, `align`, `justify`, `alignContent`, `gap`, `gapX`, `gapY`, `columns` (1–6), `rows` (1–6), `flow` (row · column · dense) |
-| **In its parent** | `alignSelf`, `grow` (fill · grow · keep · auto · none), `order` (first · last · 1–6), `span` (1–6 · full), `rowSpan`, `marginTop`, `marginBottom`, `marginX` (`auto` centres), `hide` (phone · tablet · desktop) |
-| **Size** | `width` (full · content · narrow · wide · auto · fit · half · third · two-thirds · quarter), `maxWidth`, `height`, `minHeight`, `aspect` (square · video · photo · portrait · wide), `overflow` (visible · hidden · auto · scroll-x · scroll-y · clip · `clip-x` — cut at the sides only, sticky still works), `noScrollbar`, `snap` (x · y · none — scrolling stops at each block), `snapAlign` (start · center · end, on the blocks inside) |
-| **Space inside** | `padding`, `paddingX`, `paddingY` |
+| **Size** | `width` (full · content · narrow · wide · auto · fit · half · third · two-thirds · quarter), `maxWidth`, `height`, `minHeight`, `aspect` (square · video · photo · portrait · wide), `overflow` (visible · hidden · auto · scroll-x · scroll-y · clip · `clip-x` — cut at the sides only, sticky still works), `noScrollbar`, `snap` (x · y · none — scrolling stops at each block), `snapAlign` (start · center · end, on the blocks inside); in a row, column or grid also `grow` (fill · grow · keep · auto · none), `span` (1–6 · full), `rowSpan`, `alignSelf`, `order` (first · last · 1–6) |
+| **Space** | `padding`, `paddingX`, `paddingY`, `marginTop`, `marginBottom`, `marginX` (`auto` centres) |
 | **Position** | `position` (static · relative · absolute · fixed · sticky), `anchor` (9 points), `offset`, `layer` (back · base · raised · front · top), `sticky` |
 | **Text** | `fontSize` (xs … 6xl), `weight`, `textAlign`, `font` (sans · serif · mono), `lineHeight`, `letterSpacing`, `textTransform`, `italic`, `decoration`, `textWrap` (wrap · balance · pretty · nowrap · truncate), `clamp` (1–6 lines) |
 | **Look** | `surface` (background · card · muted · primary · secondary · `transparent` · `glass` — see-through and frosted), `tone`, `bg`, `color`, `opacity`, `radius`, `shadow`, `border`, `borderWidth`, `borderSides`, `borderStyle`, `borderColor` |
@@ -32,9 +33,11 @@ shadow, width, min height and text size also take a CSS variable: `"--section-pa
 | **Variables** | `vars`: CSS variables for this block and what's inside — [theme.md](theme.md) |
 
 A `Section` applies the Layout group to its inner centred column, not the full-width band.
+`hide` (phone · tablet · desktop) and `sticky` are under Behaviour.
 
-**Pinning a block**: `position: "absolute"` with an `anchor` pins it inside its parent
-(a badge on a picture's corner); the builder makes the parent `relative` for you.
+**Pinning a block**: `position: "absolute"` with an `anchor` pins it to a corner of the block
+around it (a badge on a picture's corner). That block frames it by itself, unless it is placed or
+sticking itself.
 
 **Colours** (`bg`, `color`, `borderColor`): a theme colour or variable name
 (`"primary"`, `"brand-gold"`), `#hex`, `rgb()` / `hsl()`, or `transparent`. They win over `surface` / `tone`.
@@ -64,7 +67,7 @@ text size / weight / spacing / lines, opacity, corners, shadow, position, **colo
 default's sides). Effects, motion and states are the same on every screen. Older `columns: { base, md, lg }`
 are read as a default plus sizes.
 
-In the builder the Style tab's **Default · Desktop · Tablet · Phone** switch picks what
+In the builder the Design tab's **Default · Desktop · Tablet · Phone** switch picks what
 the controls change (and moves the canvas to that size); each control shows what it
 follows ("As default: M"), and each size counts its changes, with a Reset.
 
@@ -97,7 +100,7 @@ lg · xl · 2xl), `opacity`, `zoom` (90 · 95 · 105 · 110) and `decoration` (u
 block's own look and the kit's (a button's own hover colour); colours ease in. A block made of items — `NavMenu`,
 `Tabs` — gives its states to each item: `hover` is the link under the pointer, `current` the page you're on.
 
-In the builder the Style tab's **State** picker (under the screen sizes) chooses which look the controls change; the
+In the builder the Design tab's **State** picker (under the screen sizes) chooses which look the controls change; the
 canvas shows that look on the selected block while you edit it. Picking a theme background for a state also sets
 its text colour (brand → brand's text) when none is set.
 

@@ -13,7 +13,7 @@ Dialogs and sheets are designed like any block — Radix underneath, not a fixed
 
 ## Design
 
-- **Style tab** (style set `overlay`): the panel's padding, gap, alignment, surface,
+- **Design tab** (style set `overlay`): the panel's padding, gap, alignment, surface,
   text colour, border, corners, shadow.
 - **Fields**:
 

@@ -17,10 +17,10 @@ See [renderer.md](renderer.md) for every `SynUI` field, [builder.md](builder.md)
 
 ```bash
 # a site
-npm install ./synui-renderer-3.11.0.tgz
+npm install ./synui-renderer-4.0.0.tgz
 
 # the app with the builder (the builder needs the renderer of the same version)
-npm install ./synui-renderer-3.11.0.tgz ./synui-builder-3.11.0.tgz
+npm install ./synui-renderer-4.0.0.tgz ./synui-builder-4.0.0.tgz
 ```
 
 **React 19** is required (`peerDependencies`: `react >=19`, `react-dom >=19`).
@@ -84,7 +84,7 @@ import "@synui/builder/styles.css"
 SynUIBuilder({
   target: document.getElementById("editor"),
   loader: { baseURL: "https://cdn.example.com/drafts/acme/" },     // optional: the site to edit; left out, a new site
-  apis: { servers, endpoints, flows, schemas },                    // the app's API list, into the site's registry
+  apis: { servers, endpoints, actions, schemas },                  // the app's API list, into the site's registry
   templates: [{ name: "Designs", url: "https://cdn.example.com/designs/" }],
   mediaAPI: { url: "https://media.example.com/files", dir: "acme/", headers: () => ({ Authorization: `Bearer ${token()}` }) },
   onSave: async (changes) => uploadAll(changes),                  // path → new text, or null for a deleted file
@@ -108,7 +108,7 @@ styles/global.css   the site's CSS and its variables
 theme.json          motion
 layouts/main.json   header and footer around a Page slot
 pages/home.json     a page's blocks, data and state
-forms/contact.json  a form
+blocks/card.json    a custom block
 api/registry.json   the APIs the site calls
 icons.json          drawings of the icons it uses
 ```

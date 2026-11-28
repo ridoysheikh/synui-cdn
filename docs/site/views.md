@@ -1,6 +1,6 @@
 # Views, bindings and conditions
 
-A view is a tree of nodes. Every page, layout, component and section is one.
+A view is a tree of nodes. Every page, layout and custom block is one.
 
 ```json
 {
@@ -65,8 +65,9 @@ A view is a tree of nodes. Every page, layout, component and section is one.
 | `global` | everywhere | Site-wide state |
 | `state` | a page | The page's state |
 | `params`, `query` | a page | Route params; the address's search (`?brand=acme,zen` → `query.brand`), changed by the `query` step and the Filter blocks |
-| *data names* | a page / block / component | Loaded data, plus `loading.x`, `failed.x` |
-| `props` | inside a component | What the use passed in |
+| *data names* | a page / block / custom block | Loaded data, plus `loading.x`, `failed.x` |
+| `props` | inside a custom block | What the use set |
+| `values` | inside a Form | What's typed in it |
 | `item` (or `as`) | inside `each` / List | The current item |
 | `values` | form submit steps | The form's values |
 | `forms.name` | everywhere | `submitting`, `sent`, `error` |
@@ -78,3 +79,14 @@ A view is a tree of nodes. Every page, layout, component and section is one.
 `"list has item.id"` / `"list lacks item.id"` (a list holds the item, or one with its id; a
 comma-separated address value holds a part: `"query.brand has 'acme'"`).
 An empty list counts as false. Braces are optional: `"{{ cart.count }}"` works too.
+
+## Money
+
+`| money` and the price blocks write amounts through one function, in the site's `currency` and `locale`.
+`manifest.formats.money` (or `options.vars.formats`) changes how:
+
+```json
+{ "formats": { "money": { "locale": "en-IN", "currencyDisplay": "narrowSymbol", "trailingZeros": "stripIfInteger" } } }
+```
+
+`locale` is for numbers only. `stripIfInteger`: two decimals unless the amount is whole.

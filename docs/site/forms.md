@@ -1,59 +1,94 @@
 # Forms
 
-A form file holds the fields, their checks and what happens on submit. A `Form`
-block shows it (`props.form`: a name in `forms/`, `columns`).
+A `Form` is a block that holds other blocks. Its **field blocks** are checked and sent together; any other block
+(a heading between two fields, a note, a picture) can sit among them.
 
 ```json
-{
-  "load": { "api": "account.me" },
-  "fields": [
-    { "name": "name", "label": "Name", "type": "text", "required": true },
-    { "name": "phone", "label": "Phone", "type": "phone", "required": true },
-    { "name": "district", "label": "District", "type": "select",
-      "optionsFrom": { "api": "places.districts", "label": "name", "value": "id" } },
-    { "name": "note", "label": "Note", "type": "textarea", "span": 2 }
-  ],
-  "submit": {
-    "steps": [{ "do": "call", "api": "account.update", "body": "{{ values }}" }],
-    "label": "Save",
-    "success": "Saved.",
-    "redirect": "/account"
-  }
-}
+{ "id": "order", "type": "Form", "props": { "name": "order", "columns": 2, "success": "Thanks!" },
+  "on": { "submit": [ { "do": "call", "api": "orders.create", "body": "{{ values }}" } ] },
+  "children": [
+    { "id": "n", "type": "TextField", "props": { "name": "name", "label": "Your name", "required": true, "max": 25 } },
+    { "id": "pay", "type": "ChoiceField", "props": { "name": "payment", "label": "Payment", "look": "list",
+      "options": "Cash = cash\nBank transfer = bank", "default": "cash" } },
+    { "id": "ref", "type": "TextField", "if": "values.payment == 'bank'",
+      "props": { "name": "reference", "label": "Transfer number" } },
+    { "id": "go", "type": "Button", "props": { "label": "Place order", "submit": true } }
+  ] }
 ```
 
-## Fields
+## The Form block
 
-A form file may say what it is with `tags` (`["order"]`, `["contact"]`): the builder's Swap on a Form block showing
-it then offers forms and pieces of that kind.
-
-
-| Field | What |
+| Setting | What |
 | --- | --- |
-| `name`, `label`, `type` | `text` · `email` · `phone` · `number` · `password` (hides what is typed) · `textarea` · `select` · `checkbox` · `search` (a search box) · `searchselect` (a select you type into to find a choice) · `address` (one place — below) |
-| `placeholder`, `help` | Hints. |
-| `required`, `min`, `max`, `pattern` | Checks, run before submit. |
-| `options` | A select's choices: `[{ label, value }]`. |
-| `optionsFrom` | A select's or searchselect's choices from an API — `{ api, params?, label, value }` — or a data set of the site — `{ dataset, label, value }` — naming the item fields. `where: { field, is }` keeps the items whose `field` equals the form's field `is` (areas of the picked district); picking another value there empties this one. |
-| `free` | A searchselect: what's typed is a value too, not only the choices. |
-| `places` | An address field: the data set of places (default `bd-places`). |
-| `default` | Its value before anyone types. |
-| `span` | `1` or `2` grid columns on wide screens. In a two-column form a `textarea` and an `address` always take the whole row. |
+| `name` | Used as `{{ forms.<name>.sent }}`. Default: the block's id. |
+| `on.submit` | Steps run with `{{ values }}` ([steps.md](steps.md)), or a script function's name. |
+| `success`, `redirect` | What it says after sending, and where it goes. |
+| `load` | `{ api, params? }` — fills the fields first (an edit form): each takes the answer's value of its name. |
+| `columns` | `1` or `2`. In two, long text, addresses and `full` fields take the whole row; other blocks do too. |
+| `fieldSize`, `fieldLook`, `labels` | The default look of its fields. A field may set its own size and look. |
 
-## How it looks
+The send button is an ordinary `Button` with `submit: true`.
 
-The `Form` block's own settings (`props`): `fieldSize` (`sm` · `default` · `lg` — as tall as a site button of the
-same size), `fieldLook` (`bordered` default · `underline` · `flat` (filled) · `faded` (filled and outlined) ·
-`ghost` (nothing until typed in)), `labels` (`above` default · `inside` — the label becomes the field's hint and is
-kept for screen readers), and the button: `submitLook` and `submitSize` (the Button block's looks and sizes),
-`submitFull`, `submitAlign` (`start` · `center` · `end`).
+## Field blocks
 
-Colours, edges, corners and the focus ring are **field variables** — the Theme's *Form fields* for every form
-(the site's CSS file), the block's Style → *Fields* for one form (`style.vars`):
+| Block | Its own settings |
+| --- | --- |
+| `TextField` | `inputType`: `text` · `email` · `phone` · `number` · `password` · `search`; `min`, `max`, `pattern` |
+| `TextAreaField` | `rows`, `min`, `max` |
+| `ChoiceField` | `look`: `dropdown` · `find` · `buttons` · `list`; `options` (one per line, `Label = value`); `optionsFrom`; `free` (with `find`) |
+| `CheckboxField` | `default: true` ticks it |
+| `AddressField` | `places`, `areaRequired`, `areaFree`, `country`, `districtLabel`, `areaLabel`, `lineLabel`, `linePlaceholder`, `lineMaxLength`, `areaMaxLength` |
+
+Every field has `name`, `label`, `required`, `placeholder`, `help`, `default`, `full`, `fieldSize`, `fieldLook`.
+For text, `max` also stops typing at that length.
+
+`optionsFrom` is `{ api, params?, label, value }` or `{ dataset, label, value }`, naming each item's fields.
+`where: { field, is }` keeps the items whose `field` equals the form's field `is` (the areas of the picked
+district); picking another value there empties this one.
+
+## What is sent
+
+- `{{ values.* }}` is readable by every block inside the Form, so `if` works on fields and anything else.
+- **A field hidden by an `if` (its own, or on a block around it) is not checked and not sent.** A field only out of
+  sight — a closed tab or accordion, hidden on one screen size — still is.
+- A field inside a custom block inside the Form belongs to that Form.
+- A phone is sent in one spelling, a number as a number, an unticked box as `false`.
+
+Checks report: a field outside a Form, two fields with one name (a tip when both have an `if`), a Form inside a
+Form, a field in a repeated block, a Form with no send button or nothing to run, and a call that leaves out what its
+endpoint requires. In the builder, **Make it from an API** builds the fields from an endpoint's body schema.
+
+## Phone numbers
+
+`manifest.formats.phone` (or `options.vars.formats`) sets what a phone field accepts:
+
+| Value | Accepts | Sends |
+| --- | --- | --- |
+| `international` (default) | `+` and 8 to 15 digits | `+14155550132` |
+| `bd` | a Bangladeshi mobile in any common spelling | `+8801XXXXXXXXX` |
+
+Digits of any script count (`০১৭…`). Only digits, spaces, `-`, `.`, brackets and a leading `+` make a number.
+
+## Address
+
+`AddressField` is one value, `{ address, area, district }`. With `places` (a data set of
+`{ name, division?, areas?: [] }`) the district is picked and the area offered; without it both are typed.
+`areaFree: false` allows only the listed areas — a saved value that isn't listed is kept and shown.
+
+## Data sets
+
+Fixed lists the site carries — districts, sizes, delivery slots — one file each in `data/`: an array, or
+`{ name, description, items: [...] }`. The manifest lists them (`datasets`; the builder keeps it). They're a library
+kind (`kind: "data"`), and a block that names one brings it along.
+
+## Field colours
+
+The **field variables** set colours, edges, corners and the focus ring — the Theme's *Form fields* for every form,
+a Form's Design → *Field colours* for one (`style.vars`).
 
 | Variable | Default | What |
 | --- | --- | --- |
-| `--field` | `transparent` | Background. See-through at rest, on hover, in focus and when the browser autofills. |
+| `--field` | `transparent` | Background. |
 | `--field-hover`, `--field-focus` | follow `--field` | Background on hover / in focus. |
 | `--field-fill` | 6% of the text colour | Background of the `flat` and `faded` looks. |
 | `--field-text`, `--field-label` | the text colour around | Typed text; labels. |
@@ -61,40 +96,11 @@ Colours, edges, corners and the focus ring are **field variables** — the Theme
 | `--field-border`, `--field-border-hover` | slate | The edge. |
 | `--field-border-focus` | `var(--primary)` | The edge in focus. |
 | `--field-border-width` | `1px` | |
-| `--field-radius` | `--radius` less 2px | Corners — the same as a site button's. |
-| `--field-ring` | a glow of `--field-border-focus` | The ring round a field in focus. |
-| `--field-ring-width` | `3px` | |
+| `--field-radius` | `--radius` less 2px | Corners. |
+| `--field-ring`, `--field-ring-width` | a glow of the focus edge, `3px` | The ring in focus. |
 | `--field-check`, `--field-check-mark` | brand, text on brand | A ticked checkbox. |
-
-The ones that follow have no line in the CSS file until you set them, so a band or a form that sets only
-`--field` or `--field-border-focus` gets matching hover, focus and ring colours, and a field on a dark band takes
-that band's text colour.
-
-## Address
-
-`type: "address"` is one value, `{ address, area, district }` — the shape shop APIs take: the district picked (by
-typing) from a places data set — items `{ name, division?, areas?: [] }` — then the area (that district's `areas`,
-or typed), then the house and road. `required` asks for the district and the address line. Send it as
-`{{ values.place.district }}` and so on, or whole: `"shipping": "{{ values.place }}"`.
-Its District and Area sit side by side when the field is wide enough, else one under the other.
-
-## Data sets
-
-Fixed lists the site carries — districts, sizes, delivery slots — one file each in `data/` (`data/bd-places.json`):
-an array, or `{ name, description, items: [...] }`. The manifest lists them (`datasets`; the builder keeps it); a
-site loads the ones its forms name. They're a library kind too (`kind: "data"`, Library → Data sets): add one in a
-click, and a form or page set that uses one brings it along (the site's own of that name stays).
-
-## Submit
-
-- `steps` run with `{{ values }}` — usually one `call` ([steps.md](steps.md)), or `action`:
-  a function exported by a script.
-- `success` shows after it worked; `redirect` goes to a route.
-- `load` fills the fields from an API first (each field takes the answer's value of the same name).
 
 ## Status
 
-`{{ forms.name.submitting }}`, `{{ forms.name.sent }}`, `{{ forms.name.error }}`;
-`loading.forms.name` / `failed.forms.name` while `load` runs. Fields shimmer while loading.
-
-From an endpoint: the builder (and `formFromEndpoint`) makes the fields from its body schema.
+`{{ forms.name.submitting }}`, `{{ forms.name.sent }}`, `{{ forms.name.error }}`; `loading.forms.name` /
+`failed.forms.name` while `load` runs. Fields shimmer while loading.

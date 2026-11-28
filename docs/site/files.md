@@ -10,25 +10,24 @@ manifest.json       names every file · site info · routes · layouts · compon
 styles/global.css   the site's CSS: every variable it draws with (:root), and any other CSS
 theme.json          motion
 layouts/main.json   header / footer around a Page slot (Outlet) block
-components/x.json   a reusable piece (header, card): inputs + view
+blocks/x.json       a custom block (header, card, sign-in form): settings + view
 pages/x.json        a page: view tree, data, initial state, seo
 pages/x.js          that page's loaders and actions (optional ES module)
-forms/x.json        fields, checks and what happens on submit
 scripts/site.js     actions shared by every page (optional)
-api/registry.json   servers · sign-in schemes · endpoints · actions (flows) · shared schemas
+api/registry.json   servers · sign-in schemes · endpoints · shared actions · shared schemas
 document.json       code items: SEO, meta, structured data, HTML, CSS, JS, functions — per page or path (optional)
 icons.json          drawings of every icon the site uses
 ```
 
 **What loads when:** the manifest, theme, CSS file, registry, `icons.json` and site scripts
-up front; each page (JSON, script, forms, components, data) when visited. One file
+up front; each page (JSON, script, custom blocks, data) when visited. One file
 per dynamic route (`/products/:slug`) serves every URL.
 
 ## `manifest.json`
 
 | Field | What |
 | --- | --- |
-| `version` | Always `1`. |
+| `version` | Always `2`. Another is refused with a plain message. |
 | `name`, `locale` | Site name; language and region (`en-BD`) for dates and numbers. |
 | `currency`, `timezone`, `logo` | Money for `\| money` and the price blocks (`BDT`); the time zone dates show in; the logo's URL. |
 | `vars` | Anything else pages and the registry read as `{{ site.<name> }}` — an API's base URL, a phone number. The host's `vars` win ([../host/renderer.md](../host/renderer.md)). |
@@ -40,8 +39,8 @@ per dynamic route (`/products/:slug`) serves every URL.
 | `seo` | `titleTemplate` (`"%s · Nakshi"`, may bind), `description`, `image`, `siteUrl` (`{{ site.url }}`; the canonical address) — [page-html.md](page-html.md). |
 | `redirects` | `[{ from, to, status? }]` (301 by default). |
 | `state`, `persist`, `stateKeys` | Site-wide state — [states.md](states.md). |
-| `components` | Component names (files in `components/`) — [components.md](components.md). |
-| `forms` | Form names (files in `forms/`) — [forms.md](forms.md). The builder keeps it up to date. |
+| `blocks` | Custom block names (files in `blocks/`) — [custom-blocks.md](custom-blocks.md). |
+| `formats` | `{ phone?, money? }` — how phone fields and money work ([forms.md](forms.md#phone-numbers), [views.md](views.md#money)). |
 | `scripts` | Site-wide JS modules — [custom-code.md](custom-code.md). |
 | `api` | Registry path (default `api/registry.json`) — the APIs the site calls at run time. |
 | `icons` | Icon drawings (default `icons.json`). |

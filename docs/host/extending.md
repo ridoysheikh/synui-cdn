@@ -36,7 +36,8 @@ their own module importing only `@synui/renderer`.
 | `type` | Unique name, written in site files (`"type": "Notice"`). |
 | `label`, `description` | Plain words for people and AI: what it shows or does. |
 | `kind` | One of `BLOCK_KINDS`: Layout, Text, Media, Actions, List, Data, Form, Overlay, Navigation, Commerce, Embed. |
-| `fields` | `FieldSpec[]` — the Content tab. |
+| `fields` | `FieldSpec[]` — the Content tab; one with `group` is a part of the block's design and shows under Design in a section of that name. |
+| `field` | `(props) => FormField \| null` — makes it a field: the Form around it checks and sends it. |
 | `style` | The style set it offers: `section`, `stack`, `grid`, `box`, `list`, `panel`, `form`, `carousel`, `marquee`, `text`, `media`, `action`, `nav`, `card`, `price`, `icon`, `overlay`, `spacer`, `divider`, `none`. Only those controls show. |
 | `container` | Holds child blocks (rendered as `children`). |
 | `inner` | Its children sit in an inner element: layout settings go there (`innerClass`). |
@@ -50,7 +51,8 @@ their own module importing only `@synui/renderer`.
 `{ name, label, kind, options?, optionLabels?, placeholder?, help?, when?, advanced?, logic? }`
 
 `kind`: `text`, `textarea`, `number`, `select`, `boolean`, `image`, `href`, `icon`,
-`form`, `nav`, `binding`, `code`, `api`, `params`, `component`, `data`, `state`.
+`nav`, `binding`, `code`, `api`, `params`, `block`, `data`, `state`, `source`, `dataset`.
+`group: "Old price"` puts a look setting under Design, in that part's section.
 `when: { field, is?, set? }` shows a field only when another one has one of those values (or is set).
 `advanced: true` keeps a rarely changed field under the Content tab's **More options** until it's set.
 `logic: true` marks a select, switch or number that changes what the block does (a data source, a range, site-wide
@@ -80,3 +82,34 @@ with another scope (how List and Carousel repeat).
 - Respect `prefers-reduced-motion`.
 - Classes from style settings must exist in the CSS: use the style system, or add your
   classes to the host's Tailwind build.
+
+## A field made with code
+
+Give the block `field`, and read and write its value with `useFormField`:
+
+```tsx
+defineBlock<{ name?: string; label?: string }>({
+  type: "StarsField", label: "Stars", kind: "Form", description: "Pick 1 to 5 stars.", style: "field",
+  fields: [{ name: "name", label: "Sent as", kind: "text", logic: true }, { name: "label", label: "Label", kind: "text" }],
+  field: (p) => ({ name: String(p.name ?? ""), label: String(p.label ?? "Rating"), type: "number", required: true }),
+  render: function Stars({ props, className, attrs }) {
+    const { value, error, set } = useFormField(String(props.name))
+    return (
+      <div {...attrs} data-syn-field={props.name} className={className}>
+        {[1, 2, 3, 4, 5].map((n) => <button type="button" key={n} onClick={() => set(n)}>{Number(value) >= n ? "★" : "☆"}</button>)}
+        {error ? <p>{error}</p> : null}
+      </div>
+    )
+  },
+})
+```
+
+`field` may also return `check: (value) => string | null` for its own rule.
+
+## On a plain page (the CDN script)
+
+`SynUI.defineBlock`, `SynUI.React` (use it — never a second copy), `SynUI.useFormField`, `SynUI.useForm`,
+`SynUI.useRuntime` and `SynUI.usePage` are on the script. Register in a script after `synui.js`; a `#syn-boot`
+page waits for it.
+
+A site using a code block that isn't loaded shows nothing there on the live site; the builder says which is unknown.

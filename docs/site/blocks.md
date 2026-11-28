@@ -17,7 +17,7 @@ Every block also takes `style` ([styles.md](styles.md)), `data`, `each`, `if` an
 | `Spacer` | | `size` | Empty space. |
 | `Divider` | | — | A thin line. |
 | `Outlet` (Page slot) | ✓ | — | Where the page shows in a layout, or a sub-page in its parent. |
-| `Component` | ✓ | `component` + its inputs | A reusable piece — [components.md](components.md). |
+| `Custom` | ✓ | `block` + its settings | A custom block — [custom-blocks.md](custom-blocks.md). |
 | `Slot` | | — | Inside a component: where each use's blocks show. |
 | `Carousel` | ✓ | `perView`, `perViewTablet`, `perViewPhone`, `peek`, `effect` (slide · fade), `arrows`, `prevIcon`, `nextIcon`, `dots`, `autoplay`, `loop` | Slides that swipe; each child is a slide (a child with `each` makes one per item). Autoplay stops on hover. Event `change`. |
 | `Marquee` | ✓ | `speed`, `direction`, `space`, `pause`, `fade` | An endless running line — offer strips, logos. Pauses on hover. |
@@ -27,7 +27,7 @@ Every block also takes `style` ([styles.md](styles.md)), `data`, `each`, `if` an
 | Type | Fields | What |
 | --- | --- | --- |
 | `Heading` | `text`, `level` (1–4) | A title. |
-| `Text` | `text`, `size` | A paragraph. |
+| `Text` | `text` | A paragraph; its size is `style.fontSize`. |
 | `Badge` | `text`, `variant` | A small label, like "New". |
 | `Countdown` | `mode` (date · per visitor), `until`, `minutes`, `look`, `days`, `short`, `ended`, `hide` | Time left; says, hides or runs steps (`end`) when over. |
 
@@ -77,7 +77,12 @@ Controls that narrow, sort and page a list, keeping what's picked in the page ad
 
 | Type | Fields | What |
 | --- | --- | --- |
-| `Form` | `form`, `columns`, `fieldSize`, `fieldLook`, `labels`, `submitLook`, `submitSize`, `submitFull`, `submitAlign` | A form file — [forms.md](forms.md); its look in [forms.md § How it looks](forms.md#how-it-looks). |
+| `Form` | `name`, `columns`, `fieldSize`, `fieldLook`, `labels`, `load`, `success`, `redirect` | Its fields are checked and sent together; `on.submit` runs — [forms.md](forms.md). |
+| `TextField` | `inputType`, `name`, `label`, `required`, `min`, `max`, `pattern` | One line to type in. |
+| `TextAreaField` | `name`, `label`, `rows`, `min`, `max` | Long text. |
+| `ChoiceField` | `name`, `label`, `look`, `options`, `optionsFrom`, `free` | One of several choices. |
+| `CheckboxField` | `name`, `label`, `default` | A box to tick. |
+| `AddressField` | `name`, `label`, `places`, `areaRequired`, `areaFree`, … | District, area, house and road. |
 | `Stepper` (Number stepper) | `key`, `global`, `min`, `max`, `step`, `label` | A number with − / +, kept in a state: how many, guests, nights. Event `change`. |
 
 ## Overlay

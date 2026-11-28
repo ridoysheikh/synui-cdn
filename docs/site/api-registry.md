@@ -21,7 +21,7 @@ reads it to suggest bindings and make forms; the runtime reads it to call.
       "tag": "Catalog"
     }
   },
-  "flows": {},
+  "actions": {},
   "schemas": { "Product": { "type": "object", "properties": { "name": { "type": "string" } } } }
 }
 ```
@@ -85,7 +85,7 @@ Schemas: `type`, `properties`, `required`, `items`, `enum`, `format` (`email`, `
 - A form's submit or `load`, a select's `optionsFrom` — [forms.md](forms.md)
 - A site-wide key's `from` — [states.md](states.md)
 
-`flows` are the site's actions — [states.md](states.md#actions).
+`actions` are shared step lists the app or a custom block supplies — [steps.md](steps.md#shared-actions).
 
 ## In the builder
 
@@ -103,7 +103,7 @@ SynUIBuilder({
       "orders.create": { summary: "Place an order", server: "shop", method: "POST", path: "/orders",
         body: { ref: "OrderInput" }, response: { ref: "Order" } },
     },
-    flows: { checkout: { summary: "Check out", steps: [{ do: "call", api: "orders.create", body: "{{ form }}" }] } },
+    actions: { checkout: { summary: "Check out", steps: [{ do: "call", api: "orders.create", body: "{{ input }}" }] } },
     schemas: { ProductPage: { … }, OrderInput: { … }, Order: { … } },
   },
 })
@@ -116,9 +116,7 @@ the renderer calls them:
   and can't be changed: the API panel and Site settings mark them with a lock ("From the app"), they can be read and
   tried, never renamed, edited or deleted, and the builder refuses any write that would (Code included). A site may
   add its own entries beside them. A host that must be sure writes them back on its server too.
-- **Defaults** — the app's `flows` fill in only the names the site lacks; a site's own copy of one (changed in
-  States → Actions) stays, and one deleted comes back the next time the builder opens.
-- The merge is where the site starts, not a change to undo.
+- **Shared actions** the app passes are kept like the rest: read-only in the builder, replaced by the app's.
 
 The API panel is one flat, searchable list of endpoints. An endpoint is written as examples:
 

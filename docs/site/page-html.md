@@ -117,7 +117,7 @@ each page change.
 - **Code** (left): **Every page & path rules** — the items for every page and the ones that name paths; **On
   one page** — each page's own (open that page to edit them); the CSS file and site scripts; **Page scripts**,
   every page's; and **What your server writes** for any address.
-- **Page tab** (right), **Code & SEO**: the open page's own items (their paths fixed to it), what else runs
+- The page's **Code tab** (right): the open page's own items (their paths fixed to it), what else runs
   there (click to edit it in Code), and the page script.
 
 Each item has a **Type** picked from one list, then For, Runs, Goes, its type's fields, Only when and Data it

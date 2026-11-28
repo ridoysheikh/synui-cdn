@@ -18,11 +18,11 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` ([cdn.md](cdn.md))
 
 | Export | What | Doc |
 | --- | --- | --- |
-| Types: `Manifest`, `SiteInfo`, `Route`, `PageFile`, `ComponentFile`, `ComponentInput`, `ViewNode`, `StyleProps`, `ScreenStyle`, `FormFile`, `FormField`, `Theme`, `StateKey`, `Injection`, `DocumentFile`, `CodeItem`, `CodeType`, `DocumentCode`, `DocumentEntry`, `SiteDocument`, `NavItem`, `SiteSeo`, `Redirect` | The site files | [site/files.md](../site/files.md) |
-| Types: `Registry`, `Server`, `AuthScheme`, `Endpoint`, `Param`, `Pagination`, `Schema`, `Flow`, `Step`, `StepKind`, `DataSource` | The API registry and steps | [site/api-registry.md](../site/api-registry.md) |
+| Types: `Manifest`, `SiteInfo`, `Route`, `PageFile`, `CustomBlockFile`, `BlockSetting`, `BlockNeeds`, `Formats`, `ViewNode`, `StyleProps`, `ScreenStyle`, `FormField`, `Theme`, `StateKey`, `Injection`, `DocumentFile`, `CodeItem`, `CodeType`, `DocumentCode`, `DocumentEntry`, `SiteDocument`, `NavItem`, `SiteSeo`, `Redirect` | The site files | [site/files.md](../site/files.md) |
+| Types: `Registry`, `Server`, `AuthScheme`, `Endpoint`, `Param`, `Pagination`, `Schema`, `SharedAction`, `Step`, `StepKind`, `DataSource` | The API registry and steps | [site/api-registry.md](../site/api-registry.md) |
 | `REGISTRY_PATH`, `STEP_LABEL`, `pathParams`, `endpointParams`, `schemaPaths`, `schemaAt`, `deref`, `inferSchema`, `mergeSchema`, `bodyFromSchema` | Registry helpers | [site/api-registry.md](../site/api-registry.md) |
 | `siteInfo(manifest, vars?)` | What `{{ site.* }}` reads | [site/files.md](../site/files.md) |
-| `SiteSource`, `HttpSource`, `MemorySource`, `loadAllFiles`, `scriptPathFor`, `componentPath`, `formPath` | Reading site files | [renderer.md](renderer.md#sources--for-tools) |
+| `SiteSource`, `HttpSource`, `MemorySource`, `loadAllFiles`, `scriptPathFor`, `blockPath`, `SITE_VERSION`, `versionProblem` | Reading site files | [renderer.md](renderer.md#sources--for-tools) |
 | `pageDocument`, `PageDocumentConfig`, `PageDocument` | One address's page HTML on the server: status, redirect, title, SEO tags, structured data, code | [renderer.md](renderer.md#every-pages-html) |
 | `writeDocument`, `documentCode`, `DocumentParts` | Write those parts into the HTML you send (or the older inline `manifest.document`) | [renderer.md](renderer.md#every-pages-html) |
 | `codeItems`, `itemMatch`, `runsIn`, `itemHtml`, `itemPlace`, `pageSeo`, `seoTags`, `metaAttr`, `jsonldText`, `outputItems`, `runFunction`, `functionContext`, `reads`, `PageSeo`, `FunctionOutput` | The site's code items: all of them (older forms read in), which hold where, their HTML, the SEO worked out for a page, functions | [site/page-html.md](../site/page-html.md) |
@@ -40,7 +40,7 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` ([cdn.md](cdn.md))
 | `defineBlock`, `getBlock`, `allBlocks`, `BlockDef`, `BlockRenderProps`, `FieldSpec`, `FieldKind` | Blocks | [extending.md](extending.md) |
 | `BLOCK_KINDS`, `KIND_DESCRIPTION`, `BlockKind` | Block kinds | [extending.md](extending.md) |
 | `styleClasses`, `STYLE_OPTIONS` | Style settings → classes; every option | [site/styles.md](../site/styles.md) |
-| `useRuntime`, `usePage`, `NodeList`, `NodeView` | For custom blocks | [extending.md](extending.md) |
+| `useRuntime`, `usePage`, `NodeList`, `NodeView`, `useForm`, `useFormField`, `FormState` | For code blocks (`defineBlock`) | [extending.md](extending.md) |
 
 Importing it registers every built-in block.
 
@@ -61,8 +61,12 @@ canvas iframe), plus `cn`. shadcn components on Radix.
 | `SiteLoader`, `mergeApis` | The `loader` config (the site to edit); merging the `apis` list into a registry | [builder.md](builder.md) |
 | `TemplateLibrary`, `TemplatePack` | One `templates` entry (`url` / `load` / `json`); a library as one JSON | [../site/libraries.md](../site/libraries.md#in-the-builder) |
 | `lintSite`, `Suggestion` | Checks | [site/checks.md](../site/checks.md) |
-| `openLibrary`, `bundleOf`, `codeIn`, `LIBRARY_KINDS`, `KIND_NAMES`, `LibraryFile`, `LibraryItem`, `LibraryItemKind`, `LibraryRef`, `LoadedLibrary`, `LibrarySource`, `Bundle`, `FlowFile` | Libraries | [site/libraries.md](../site/libraries.md) |
-| `formFromEndpoint` | A form file from an endpoint's body schema | [site/forms.md](../site/forms.md) |
+| `openLibrary`, `bundleOf`, `codeIn`, `LIBRARY_KINDS`, `KIND_NAMES`, `LibraryFile`, `LibraryItem`, `LibraryItemKind`, `LibraryRef`, `LoadedLibrary`, `LibrarySource`, `Bundle`, `PageSetFile` | Libraries | [site/libraries.md](../site/libraries.md) |
+| `AppBlock` | One of the app's own custom blocks (`blocks`) | [../site/custom-blocks.md](../site/custom-blocks.md) |
+| `Only`, `PageRule`, `Limits`, `limitsFor` | `options.only` and `options.rules`: what the builder offers, per page | [builder.md](builder.md) |
+| `SaveHook`, `PublishHook`, `PublishResult` | `onSave` and `onPublish` | [builder.md](builder.md) |
+| `lockedParts`, `brokenLocks`, `lockBreaks`, `sealLocks`, `lockAt` | Locked parts | [site/locked.md](../site/locked.md) |
+| `formFromEndpoint` | A Form block with field blocks from an endpoint's body schema | [site/forms.md](../site/forms.md) |
 | `blockCatalog()` | Every block, field, style option and step as data (for AI) | [site/blocks.md](../site/blocks.md) |
 
 The builder's own UI (panels, dialogs, popovers, the model behind them) lives inside `@synui/builder` and is

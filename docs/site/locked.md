@@ -13,18 +13,16 @@ follows the host's rules; how they look is the site's.
 
 | Where | What it covers |
 | --- | --- |
-| a block (`ViewNode`) | the block and everything inside it |
-| a page or layout file (`PageFile`) | its `data`, `state`, `script` and every block |
-| a component file | its `inputs`, `data` and every block |
-| a form file | its fields' names, types, checks and choices, `load`, and the submit's `steps`, `action`, `redirect` — not labels, placeholders, help or the button's words |
-| a flow in `api/registry.json` | its `input` and `steps` |
+| a block (`ViewNode`) | the block and everything inside it — on a `Form`, its fields' names, kinds, checks and choices, what fills it and what it does on send; not labels, hints, help or looks |
+| a page or layout file | its `data`, `state`, `script` and every block |
+| a custom block file | its `settings`, `data` and every block |
 
 ## What can change, what can't
 
 Inside a locked part **free**: `style` (every screen, every state, `style.vars`), `class`, plain text, pictures and
 icons, and look settings (a block's select, switch and number fields — button look, columns, field size).
-**Kept**: bindings (`{{ }}` anywhere), `data`, `if`, `each` / `as`, `on` (events and their steps), APIs, forms, links,
-fields of kind binding · api · form · state · params · data · code · component · href · nav, fields a block marks
+**Kept**: bindings (`{{ }}` anywhere), `data`, `if`, `each` / `as`, `on` (events and their steps), APIs, links,
+fields of kind binding · api · state · params · data · code · block · source · dataset · href · nav, fields a block marks
 `logic: true` (a List's source, a filter's range, site-wide state), props a block doesn't declare, and which blocks
 sit where (no adding, removing or moving inside it). The lock itself can't be taken off.
 

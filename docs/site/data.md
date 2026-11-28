@@ -2,7 +2,7 @@
 
 ## Where data comes from
 
-A page (`data`), a component (`data`, params may read `{{ props.x }}`) or any block
+A page (`data`), a custom block (`data`, params may read `{{ props.x }}`) or any block
 (`node.data`) loads named sources; each lands in scope under its name.
 
 ```json

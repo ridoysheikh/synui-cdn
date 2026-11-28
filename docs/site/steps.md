@@ -1,7 +1,7 @@
 # Steps
 
-One action language for everything that happens: a button's click, a menu item, a
-form's submit, a block's events, an action. A list of steps runs in order;
+One language for everything that happens: a button's click, a menu item, a
+form's send, a block's events, a shared action. A list of steps runs in order;
 values may bind (`{{ }}`), and a call's answer is kept for the steps after it.
 
 ```json
@@ -24,7 +24,7 @@ values may bind (`{{ }}`), and a call's answer is kept for the steps after it.
 | `navigate` | `to` | Goes to an address; closes every overlay first. A full `https://` address (a payment page, another site) loads in the browser — in the builder's canvas it only says where it would go. |
 | `toast` | `text`, `tone?` | A message: `success` · `error` · `info`. |
 | `if` | `when`, `then`, `else?` | Branches on a [condition](views.md#conditions). |
-| `flow` | `flow`, `input?` | **Run an action** (`{{ input.x }}` inside). A failed call inside stops the caller too. |
+| `action` | `action`, `input?` | **Run a shared action** (`{{ input.x }}` inside). A failed call inside stops the caller too. |
 | `login` | `token`, `user?` | Signs the customer in: `{{ session.token }}` / `{{ session.user }}`, kept per site in the browser; page data and site-wide keys loaded `from` an API load again. |
 | `logout` | — | Clears the session. |
 | `cart` | `op`, `product?`, `qty?` | `add` · `remove` · `clear` on the built-in cart; `product` binds the item (`{{ product }}`) — [data.md](data.md#the-cart). |
@@ -36,14 +36,16 @@ values may bind (`{{ }}`), and a call's answer is kept for the steps after it.
 
 Actions may run actions, up to 8 deep.
 
-## Actions
+## Shared actions
 
-Named step lists, reusable from any page — the site's actions, edited in States → Actions
-([states.md](states.md#actions)). They are kept in the registry as `flows`:
+**A site has none of its own.** Steps sit on the block that runs them. Named step lists exist only when the app
+supplies them (`apis.actions`) or a custom block brings them (`needs.actions`) — then the builder's step picker
+offers **Run a shared action**. The builder never makes or edits one; to use the same steps in two places, save the
+button or form as a [custom block](custom-blocks.md).
 
 ```json
-"flows": {
-  "checkout": {
+"actions": {
+  "placeOrder": {
     "summary": "Place the order and empty the cart",
     "input": { "type": "object", "properties": { "values": { "type": "object" } } },
     "steps": [
@@ -68,6 +70,6 @@ Named step lists, reusable from any page — the site's actions, edited in State
 | Dropdown | `open`, `close` |
 | Carousel, Gallery | `change` |
 | Countdown | `end` |
-| Form | `submit.steps` ([forms.md](forms.md)) |
+| Form | `submit` ([forms.md](forms.md)) |
 
 A string in place of steps (`"on": { "click": "addAll" }`) still names an exported function.
