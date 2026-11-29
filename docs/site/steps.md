@@ -16,7 +16,7 @@ values may bind (`{{ }}`), and a call's answer is kept for the steps after it.
 
 | `do` | Fields | Does |
 | --- | --- | --- |
-| `call` | `api`, `params?`, `body?`, `headers?`, `as?`, `onError?` | Calls a registry endpoint; the answer is kept as `as` (default `result`). On failure runs `onError` with `{{ error.message / status / data }}` and **stops**; without `onError` the error shows as a toast. |
+| `call` | `api`, `params?`, `body?`, `headers?`, `as?`, `onError?` | Calls a registry endpoint; the answer is kept as `as` (default `result`). On failure runs `onError` with `{{ error.message / status / data }}` and **stops**; without `onError` the error shows as a toast. A step that fails stops the rest; only a script's own bug (`TypeError`, `ReferenceError`) is also logged to the console. |
 | `set` | `key`, `value?`, `global?`, `op?`, `max?` | Changes a state value — `key` may be a path inside it (`cart.items.0.qty`); `op`: `set` · `add` · `push` · `pull` · `toggle` (the item in or out of a list) · `clear`; `max` keeps only the newest of a list ([states.md](states.md)). |
 | `toggle` | `key`, `global?` | Flips a yes / no (a path works here too). |
 | `open` | `target` | Opens a dialog, sheet or dropdown by id. |

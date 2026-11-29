@@ -52,6 +52,14 @@ when equal or when their `id`s are — so `"value": "{{ item.id }}"` takes `{{ i
 The `toggle` step flips a yes / no. The "Change a value" step offers every key and every field inside an
 object. Page scripts get `set`, `merge` and `setGlobal` ([custom-code.md](custom-code.md)).
 
+## What a change draws again
+
+A change — to page or site-wide state, the cart, the address, a form, data that arrives — draws again only the blocks
+that read it, with the blocks around them. The rest of the page stays as it is. What a block reads comes from the
+bindings and conditions in it and everything inside it, so nothing needs setting up. A block that runs steps is also
+drawn again when the page's data or its list item changes. On the builder's canvas everything is always drawn again,
+as is a code block that doesn't say what it reads ([extending.md](../host/extending.md#when-its-drawn-again)).
+
 ## Saved lists (wishlist, compare, follow)
 
 A list in site-wide state, remembered between visits:

@@ -47,6 +47,7 @@ replaces it, whenever its code arrives.
 | `inner` | Its children sit in an inner element: layout settings go there (`innerClass`). |
 | `events`, `eventLabels` | Events it fires, and their plain names ("When it opens"). |
 | `data` | Can load its own data (default yes). |
+| `reads` | `(props) => string[]` — what it reads from `scope` besides the bindings in its settings (see below). |
 | `create` | Starting props / style / children when added. |
 | `render` | The component. |
 
@@ -78,6 +79,23 @@ state), so it stays as it is inside a [locked part](../site/locked.md); look set
 Hooks: `useRuntime()` (site, `api`, `cart`, `editing`, state sites) and `usePage()` (the
 page's forms, components and `run(steps)`). `NodeList` / `NodeView` render child nodes
 with another scope (how List and Carousel repeat).
+
+## When it's drawn again
+
+A change draws again only the blocks that read it, and the blocks around them. SynUI sees the `{{ }}` bindings in a
+block's settings, but not what your code takes from `scope`, so **a block of your own is drawn again on every change**
+until it says what it reads:
+
+```tsx
+defineBlock<{ key?: string }>({
+  type: "StockBadge", /* … */
+  reads: (props) => [`global.${props.key}`, "cart.count"],   // () => [] when it reads only its settings
+  render: ({ scope, props }) => …,
+})
+```
+
+`props` are the settings as written, so a path built from a binding (`"{{ item.id }}"`) counts as unknown. Say
+`reads` only when it's complete: a path left out leaves the block showing an old value.
 
 ## Rules a block follows
 

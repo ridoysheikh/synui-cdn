@@ -1,1 +1,0 @@
-import{G as e,h as t,v as n}from"./core-DK0lD9Dl.js";var r=e();function i({name:e,className:i,label:a}){let{site:o}=t();return(0,r.jsx)(n,{name:e,icons:o.icons,className:i,label:a})}export{i as t};

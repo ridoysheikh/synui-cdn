@@ -30,10 +30,15 @@ export async function addBoth({ cart, toast, item }) {      // a step: { "do": "
 | `params`, `query`, `data`, `site`, `item`, `scope`, `session`, `global` | What bindings see |
 | `state`, `set(key, value)`, `merge(patch)` | The page's state |
 | `setGlobal(key, value)` | A site-wide key |
+| `props` | The settings of the block that ran the action. In a custom block its own settings are `scope.props` |
 | `api` | The site's API registry: `await api.call(name, { params, body })` → `{ data, status }` |
 | `cart` | The built-in cart — [data.md](data.md#the-cart) |
 | `navigate(to)`, `toast`, `reload()` | Go, tell, load the page's data again |
 | `open(id)`, `close(id?)` | Overlays |
+
+Change state with `set`, `merge` or `setGlobal`. Only the blocks that read what changed are drawn again
+([states.md](states.md#what-a-change-draws-again)), so a value changed in place shows once it's set; setting the
+same object again counts as a change to all of it.
 
 **Loader `ctx`**: `params`, `query`, `site`, `session`, `api`, `cart`.
 
