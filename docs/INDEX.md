@@ -22,6 +22,7 @@ Version: **5.1.0** — see [../CHANGELOG.md](../CHANGELOG.md).
 | [host/renderer.md](host/renderer.md) | `SynUI(config)`: the three params (`target` — an element or a list, never a string; `baseURL`; `manifest`) and `options`, `render()` / `unmount()`, where everything comes from (public files, `{{ site.* }}`), what loads when, sources for tools, each page's HTML on the server (`pageDocument`, `writeDocument`: status, SEO, structured data), security | 2300 |
 | [host/builder.md](host/builder.md) | `SynUIBuilder(config)` (private, peer of the renderer): the site being edited (`loader` — `baseURL` + `manifest`, optional), the app's modules: `apis` (its API list, merged into the site's registry), `templates` (url / loader API / `load` / `json`), `mediaAPI` (a full URL); `target` an element, `onSave`, `onPublish`, `options` — the object's members, saving, publishing, what the person sees — ships in `@synui/builder`'s docs only | 1500 |
 | [host/media.md](host/media.md) | The `mediaAPI` config (build time, all media public): a CRUD `url` with `dir` and `headers`, your own functions and their types, the in-page default, the panels it adds — ships in `@synui/builder`'s docs only | 1390 |
+| [host/ai.md](host/ai.md) | The builder's `ai` config: an AI endpoint (`url` or `complete`; your server holds the key) adds an Assistant that edits the site as undoable steps or builds one from a brief; the JSON protocol (`query`, `ops`, `look`, `remember`, `needs`), memory (a rebuilt index + kept lessons — no weights), the look at a page (wireframe, boxes, issues, three devices), `app.agent()`, `SynUIAgent` — ships in `@synui/builder`'s docs only | 1500 |
 | [host/cdn.md](host/cdn.md) | The renderer as one script: `SynUI({ target, baseURL }).render()` in any HTML page, the `#syn-boot` block (always into `#root`), prerendering (`__synReady`), `npm run release` | 680 |
 | [host/extending.md](host/extending.md) | `defineBlock`, `BlockDef`, `FieldSpec`, `BlockRenderProps`, hooks, rules a block follows | 930 |
 | [host/exports.md](host/exports.md) | Every export of both packages, entry by entry, with its doc | 1270 |
@@ -67,6 +68,7 @@ Version: **5.1.0** — see [../CHANGELOG.md](../CHANGELOG.md).
 | Load data from my API | [site/api-registry.md](site/api-registry.md), [site/data.md](site/data.md) |
 | Save what the builder changes | [host/builder.md](host/builder.md#saving) |
 | Let people upload and place pictures and files | [host/media.md](host/media.md) |
+| Let people build and change a site by asking an AI | [host/ai.md](host/ai.md) |
 | Offer ready-made designs | [site/libraries.md](site/libraries.md#in-the-builder) |
 | Write a site by hand (or have an AI write one) | [site/files.md](site/files.md), then [site/views.md](site/views.md) and [site/blocks.md](site/blocks.md) |
 | Call my API from a button | [site/api-registry.md](site/api-registry.md), [site/steps.md](site/steps.md) |

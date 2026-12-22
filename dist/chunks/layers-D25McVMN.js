@@ -1,0 +1,1 @@
+var e=(e,t)=>`z-[var(--syn-z-${e},${t})]`,t={back:e(`back`,-10),base:e(`base`,0),raised:e(`raised`,10),front:e(`front`,30),top:e(`top`,50),banner:e(`banner`,60),overlay:e(`overlay`,1e3),popup:e(`popup`,1e4),underOverlay:`z-[calc(var(--syn-z-overlay,1000)-1)]`};export{t};

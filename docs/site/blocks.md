@@ -89,8 +89,8 @@ Controls that narrow, sort and page a list, keeping what's picked in the page ad
 
 | Type | Holds | Fields | What |
 | --- | :-: | --- | --- |
-| `Dialog` | ✓ | `title`, `description`, `size`, `place`, `header`, `close`, `closeIcon`, `scrim`, `state`, `closeOnLink`, `keepOpen` | A window over the page — [overlays.md](overlays.md). |
-| `Sheet` | ✓ | `title`, `description`, `side`, `size`, `inline`, + the same | A panel from an edge — cart, filters, phone menu. `inline` (tablet · desktop): on screens that wide it sits in place instead (a filter sidebar), sliding in on smaller ones. |
+| `Dialog` | ✓ | `title`, `description`, `size`, `place`, `header`, `close`, `closeIcon`, `scrim`, `below`, `state`, `closeOnLink`, `keepOpen` | A window over the page — [overlays.md](overlays.md). |
+| `Sheet` | ✓ | `title`, `description`, `side`, `size`, `inline`, + the same (`below`: start under the header) | A panel from an edge — cart, filters, phone menu. `inline` (always · tablet · desktop): on those screens it sits in place instead — a sidebar, a filter column — sliding in on smaller ones; `tag` (aside · nav · section · article · div) is the element it becomes there, and its title row shows there only when `header` is `title` or `line`. |
 | `Dropdown` | ✓ | `label`, `variant`, `size`, `align`, `icon`, `iconSize`, `chevron`, `state` | A button opening a short menu. Events `open`, `close`. |
 | `MenuItem` | | `label`, `href`, `danger`, `icon` | One line of a dropdown (`click`). |
 | `Tabs` / `Tab` | ✓ | `Tab.label` | Each Tab is one panel. |
@@ -128,6 +128,36 @@ Any block can also move: appear, move with the scroll, follow the pointer — [s
 | `Gallery` (Picture gallery) | `image`, `images`, `alt`, `thumbs`, `zoom`, `full`, `ratio`, `fit` | Big picture with zoom and full screen, thumbnails, swipe (`change`). |
 | `Rating` (Star rating) | `value`, `count`, `out`, `size`, `showValue` | Stars filled to a rating. |
 | `GoalBar` | `value`, `goal`, `text`, `done`, `money` | "{left} more for free delivery". |
+
+## Parts
+
+A piece inside a block with a look of its own carries `data-syn-part="<name>"`. Restyle it with plain CSS in the site's
+CSS file (a block's id is its `data-syn-node`); the file isn't layered, so it beats the kit's own classes:
+
+```css
+[data-syn-node="gallery"] [data-syn-part="arrow"] { background: var(--primary); border-radius: 0 }
+[data-syn-part="scrim"][data-syn-for="menu-sheet"] { backdrop-filter: blur(6px) }  /* drawn outside its block */
+[data-syn-part="menu"] { border-radius: 4px }                                      /* menus and selects open outside too */
+```
+
+| Block | Parts |
+| --- | --- |
+| `Carousel` | `arrow` · `dots` · `dot` |
+| `Gallery` | `arrow` · `thumbs` · `thumb` · `dots` · `dot` |
+| `Compare` | `label` · `divider` · `handle` |
+| `Section` | `background` (video) · `wash` |
+| `Magnifier` | `lens` · `scrim` · `close` (the full-screen picture) |
+| `Dialog`, `Sheet` | `scrim` (with `data-syn-for`) · `header` · `title` · `description` · `close` |
+| `Search` | `submit` |
+| `Range` | `track` · `fill` · `thumb` |
+| `NavMenu` | `menu` · `badge` |
+| `CartButton` | `count` |
+| `ProductCard` | `badge` |
+| `Rating` | `stars` · `stars-filled` |
+| `Dropdown` | `menu` |
+| `TextField` | `icon` (search) |
+
+The builder's block catalog (and so the AI's `blocks` query) lists each block's parts.
 
 ## Embed
 
