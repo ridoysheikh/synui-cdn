@@ -76,7 +76,7 @@ state), so it stays as it is inside a [locked part](../site/locked.md); look set
 | `scope` | Everything bindings can read (`product`, `item`, `global`…). |
 | `node` | The raw node. |
 
-Hooks: `useRuntime()` (site, `api`, `cart`, `editing`, state sites) and `usePage()` (the
+Hooks: `useRevealed(id)` (is this block being worked on?), `useRuntime()` (site, `api`, `cart`, `editing`, state sites) and `usePage()` (the
 page's forms, components and `run(steps)`). `NodeList` / `NodeView` render child nodes
 with another scope (how List and Carousel repeat).
 
@@ -100,7 +100,9 @@ defineBlock<{ key?: string }>({
 ## Rules a block follows
 
 - No markup from data: text is text, icons are CSS masks, custom HTML goes through the `Html` block.
-- Respect `editing` — no autoplay, no navigation, a visible placeholder when empty.
+- Draw the same on the canvas as on the live site. `editing` only holds things still: no autoplay, no navigation. To
+  open something up or show a placeholder while it is worked on, ask `useRevealed(node.id)` (true while the block, or one
+  inside it, is selected; always false on a live site).
 - Respect `prefers-reduced-motion`.
 - Classes from style settings must exist in the CSS: use the style system, or add your
   classes to the host's Tailwind build.
@@ -131,7 +133,7 @@ defineBlock<{ name?: string; label?: string }>({
 ## On a plain page (the CDN script)
 
 `SynUI.defineBlock`, `SynUI.React` (use it — never a second copy), `SynUI.useFormField`, `SynUI.useForm`,
-`SynUI.useRuntime` and `SynUI.usePage` are on the script. Register in a script after `synui.js`; a `#syn-boot`
+`SynUI.useRuntime`, `SynUI.usePage` and `SynUI.useRevealed` are on the script. Register in a script after `synui.js`; a `#syn-boot`
 page waits for it.
 
 A site using a code block that isn't loaded shows nothing there on the live site; the builder says which is unknown.

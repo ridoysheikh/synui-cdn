@@ -132,7 +132,7 @@ The API panel is one flat, searchable list of endpoints. An endpoint is written 
 
 The fields (schemas) are learned from the examples. Writing a new example keeps what was said
 about the fields still there (titles, formats, required, choices) — `mergeSchema(old, inferSchema(example))`.
-Addresses and sign-in are in Site settings; actions in States.
+Endpoints, addresses and sign-in are all under **APIs** on the left.
 `formFromEndpoint(registry, api)` (`@synui/builder`) makes a form from an endpoint's body
 schema; `schemaPaths`, `schemaAt`, `inferSchema`, `mergeSchema`, `bodyFromSchema` come from
 `@synui/renderer/core`.

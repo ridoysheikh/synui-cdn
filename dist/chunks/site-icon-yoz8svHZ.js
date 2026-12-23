@@ -1,0 +1,1 @@
+import{J as e,_ as t,b as n}from"./core-DHKVzKuU.js";var r=e();function i({name:e,className:i,label:a}){let{site:o}=t();return(0,r.jsx)(n,{name:e,icons:o.icons,className:i,label:a})}export{i as t};

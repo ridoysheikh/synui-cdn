@@ -41,7 +41,7 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` and loads the rest
 | `defineBlock`, `getBlock`, `allBlocks`, `BlockDef`, `BlockRenderProps`, `FieldSpec`, `FieldKind` | Blocks | [extending.md](extending.md) |
 | `BLOCK_KINDS`, `KIND_DESCRIPTION`, `BlockKind` | Block kinds | [extending.md](extending.md) |
 | `styleClasses`, `STYLE_OPTIONS` | Style settings → classes; every option | [site/styles.md](../site/styles.md) |
-| `useRuntime`, `usePage`, `NodeList`, `NodeView`, `useForm`, `useFormField`, `FormState` | For code blocks (`defineBlock`) | [extending.md](extending.md) |
+| `useRuntime`, `usePage`, `useRevealed`, `NodeList`, `NodeView`, `useForm`, `useFormField`, `FormState` | For code blocks (`defineBlock`) | [extending.md](extending.md) |
 | `loadBlocks`, `loadAllBlocks` | Fetch built-in blocks' code before reading them | [extending.md](extending.md) |
 
 Built-in blocks register as their code is loaded: when a page uses them, or with `loadBlocks`.
@@ -72,6 +72,7 @@ canvas iframe), plus `cn`. shadcn components on Radix.
 | `formFromEndpoint` | A Form block with field blocks from an endpoint's body schema | [site/forms.md](../site/forms.md) |
 | `SynUIAgent`, `Agent`, `AgentConfig`, `AiConfig`, `Rules`, `Skill`, `Suggestion`, `SuggestionContext`, `Follows`, `Message`, `Part`, `Plan`, `BuildResult`, `RunResult`, `Task`, `Need`, `AgentEvent`, `applyOps`, `Op`, `ApplyResult` | The AI agent: tasks, builds, the JSON edit ops | [ai.md](ai.md) |
 | `filesWorkspace`, `Workspace`, `memoryStore`, `browserMemory`, `MemoryStore`, `Lesson` | What the agent works on; where its lessons are kept | [ai.md](ai.md#memory--trained-without-training) |
+| `Sessions`, `SessionStore`, `SessionRecord`, `SessionInfo`, `sessionStore`, `browserSessions`, `PastRun`, `FileChange`, `Standing`, `Transcript`, `Item`, `RunCard`, `GroupCard`, `Line` | The agent's sessions: where they are kept and what they hold | [ai.md](ai.md#sessions) |
 | `siteSight`, `SiteSightDeps`, `SightHook`, `SightRequest`, `Sight`, `DeviceSight`, `Shot`, `Box`, `Issue`, `Device` | The look at a page: wireframe, boxes, issues, per device | [ai.md](ai.md#looking-at-the-page) |
 | `blockCatalog()` | Every block, field, style option and step as data (for AI) | [site/blocks.md](../site/blocks.md) |
 

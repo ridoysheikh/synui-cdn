@@ -144,7 +144,8 @@ glide — [theme.md](theme.md).
 ## `class`
 
 Free Tailwind classes for what the settings don't cover. They only style if they are
-in the CSS build: the published kit compiles its own classes, not yours.
+in the CSS build: the published kit compiles its own classes, not yours. Showing and hiding per screen always works
+(`hidden`, `flex`, `md:hidden`, `max-md:hidden`, `lg:flex`…). Checks name a class that does nothing on the live site.
 
 ## The safelist
 

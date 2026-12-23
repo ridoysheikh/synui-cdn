@@ -102,7 +102,7 @@ see [overlays.md](overlays.md#tied-to-a-site-wide-key).
 
 ## In the builder
 
-Shared values are under **Data** on the left; a page's own state is in the **Page** tab on the right.
+Shared values are under **Values** on the left; a page's own state is in the **Page** tab on the right.
 
 Each key shows its value on the canvas right now when it differs (change it to try a case
 without saving), the blocks using it, and keys that blocks read but nothing sets ("Used, not set

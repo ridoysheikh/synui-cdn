@@ -31,7 +31,8 @@ Dialogs and sheets are designed like any block — Radix underneath, not a fixed
   | `title`, `description` | The title row's text (also read by screen readers) |
 
 - On the canvas one shows open while it or a block inside is selected (the page behind
-  stays clickable), as a small marker when closed; "Try it" runs it for real.
+  stays clickable) and nothing when closed, as on the live site: pick it in Layers or under **N not shown** to open it.
+  "Try it" runs it for real.
 
 ## In place: asides and the like
 
