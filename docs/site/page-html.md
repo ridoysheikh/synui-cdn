@@ -114,14 +114,16 @@ each page change.
 
 ## In the builder
 
-- **Code** (left): **Every page & path rules** — the items for every page and the ones that name paths; **On
-  one page** — each page's own (open that page to edit them); the CSS file and site scripts; **Page scripts**,
-  every page's; and **What your server writes** for any address.
-- The page's **Code tab** (right): the open page's own items (their paths fixed to it), what else runs
-  there (click to edit it in Code), and the page script.
+- **Code** (left) holds what every page gets, each in a box: the CSS file, the site's script, and the HTML for the
+  **Head**, the **Start of body** and the **End of body**. A box shows every plain `html` item for every page in that
+  place; the first change joins them into one item. Other items for every page are listed under **More on every
+  page**, and items whose paths fit no page under **For no page** — each only when the site has some.
+- The page's **Code tab** (right) holds the page's own: every item whose paths fit it (one shared with other pages
+  names them, and changes on all of them), its script, and **What your server writes** for it. New typed items are
+  added here.
 
-Each item has a **Type** picked from one list, then For, Runs, Goes, its type's fields, Only when and Data it
-reads. Checks flag a file that doesn't parse, body tags in head HTML, unknown APIs, a script with no address,
+An item opens on its content; its name, type, paths, Runs, Goes, Only when and Data are under **More options**.
+Checks flag a file that doesn't parse, body tags in head HTML, unknown APIs, a script with no address,
 paths that don't start with `/`, and functions that need the host's permission.
 
 **Older forms** still work, read as items: the 2.1.0 file (the same keys at its top level and in `paths`

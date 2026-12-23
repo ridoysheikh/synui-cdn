@@ -1,7 +1,7 @@
 # Custom code
 
-Steps cover most needs. When they don't, there is code — all of it in the builder's **Code**
-panel: the site's CSS file ([theme.md](theme.md)), every page's HTML, snippets, and the scripts.
+Steps cover most needs. When they don't, there is code. What every page gets is in the builder's **Code** panel: the
+site's CSS file ([theme.md](theme.md)), its script and its HTML. What one page gets is in that page's **Code** tab.
 
 ## Page and site scripts
 
