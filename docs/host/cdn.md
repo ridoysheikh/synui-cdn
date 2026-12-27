@@ -34,7 +34,7 @@ loads `synui.css` instead — it looks the same, only heavier.
 ```html
 <div id="app"></div>
 
-<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.5.0/dist/synui.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.5.1/dist/synui.js"></script>
 <script>
   SynUI({ target: document.getElementById("app"), baseURL: "https://cdn.example.com/sites/acme/v3/" }).render()
 </script>
@@ -55,7 +55,7 @@ without `target` (JSON can't hold an element): it always renders into `#root`.
 ```html
 <div id="root"></div>
 <script type="application/json" id="syn-boot">{"baseURL": "https://cdn.example.com/sites/acme/v3/", "manifest": "site.json", "options": {"vars": {"api": "https://api.example.com"}}}</script>
-<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.5.0/dist/synui.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.5.1/dist/synui.js"></script>
 ```
 
 A server that already read the manifest and this page's file for the HTML (`pageDocument`'s `files`) passes them
@@ -95,7 +95,7 @@ npm run release -- --dry-run # build and prepare it in a temp folder; push nothi
 - The CDN repo holds **only** `README.md` (from `scripts/cdn-readme.md`), `docs/` (the renderer's — the
   builder's pages left out) and `dist/` (the built files and fonts). Nothing else ever goes there.
 - Each version is one tag, **never replaced**: the script refuses a version already there — bump it.
-- Always pin the version in the URL (`@5.5.0`): the files never change and are cached forever. A page moves to
+- Always pin the version in the URL (`@5.5.1`): the files never change and are cached forever. A page moves to
   a new renderer by changing the version in its two URLs.
 - The repo is made once: `gh repo create ridoysheikh/synui-cdn --public`.
 
