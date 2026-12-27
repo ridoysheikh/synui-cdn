@@ -74,6 +74,17 @@ Scripts run in the page as blob modules (a Worker sandbox is not built yet), so 
 site must live on its own domain. Checks flag a step or form naming a function the
 script doesn't export.
 
+## When code fails
+
+One mistake never takes the site down:
+
+- **A script that can't be read or that throws while loading** is left out, and the others still run. Its functions are
+  missing, so a button that runs one does nothing. While editing, the last version that worked stays in use.
+- **A block that fails while drawing** disappears on the live site; the rest of the page stays. The builder's canvas shows a
+  card in its place with the reason.
+- Checks names the file and line of a script the browser can't read, and Publish waits for it. The host hears of everything
+  else through `onProblem`.
+
 ## Custom HTML block
 
 `Html` renders `html` in a sandboxed iframe (`height`, `title`) — embeds, widgets.

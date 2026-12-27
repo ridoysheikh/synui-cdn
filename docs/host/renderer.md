@@ -37,6 +37,8 @@ Everything else is optional, in `options` (`SynUIOptions`):
 | `injections` | `boolean` | `true` | Run the site's browser code items (`once`, `visit` — [../site/page-html.md](../site/page-html.md)). Off while prerendering. |
 | `onRouter` | `(router) => void` | — | The React Router instance, when built and again when routes change. |
 | `onError` | `(error) => void` | — | The site couldn't load (manifest or theme missing, bad JSON). |
+| `onProblem` | `(problem) => void` | — | Something failed and was left out: `{ kind: "script" \| "block" \| "start" \| "data", message, file?, node? }`. The rest of the page stays ([../site/custom-code.md](../site/custom-code.md#when-code-fails)). |
+| `feed` | `FeedTransport` | — | `{ send(frame), picture? }`: every block's place, what is wrong and a picture, after each change. Its code loads only when given. |
 
 ## `render()`
 

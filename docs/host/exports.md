@@ -7,6 +7,7 @@ Two packages, ES modules with types.
 | `@synui/renderer` | `SynUI(config)`, the block system, and everything in `/core`. |
 | `@synui/renderer/core` | The site format, bindings, scripts and the cart — no React. |
 | `@synui/renderer/ui` | The UI components sites use (shadcn / Radix). |
+| `@synui/renderer/feed` | What a page looks like: the live feed, measuring, pictures. Loaded only when used. |
 | `@synui/renderer/internals` | What `@synui/builder` needs beyond the public API. Not for sites; may change in any minor version. |
 | `@synui/renderer/styles.css` · `/fonts.css` | The site's compiled stylesheet; the fonts. |
 | `@synui/builder` | `SynUIBuilder(config)` and the headless tools (checks, libraries, forms from endpoints, `blockCatalog`). **Private.** |
@@ -31,6 +32,7 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` and loads the rest
 | `walk`, `findNode`, `findParent`, `mapNodes`, `updateNode`, `removeNode`, `insertNode`, `shiftNode`, `cloneNode`, `collectIds`, `newId` | Editing view trees | — |
 | `resolve`, `test`, `get`, `filters`, `formatMoney`, `Scope` | Bindings and conditions | [site/views.md](../site/views.md) |
 | `loadScript`, `fn`, `ScriptModule` | Loading page scripts | [site/custom-code.md](../site/custom-code.md) |
+| `scriptProblem`, `problemText`, `ScriptProblem`, `Problem`, `Report` | Can a script be read (without running it), and where not; what failed on a page | [site/custom-code.md](../site/custom-code.md#when-code-fails) |
 | `browserCart`, `CartApi`, `CartItem`, `Cart`, `CartLine`, `Product`, `Collection`, `Money` | The built-in cart and the shapes the commerce blocks read | [site/data.md](../site/data.md#the-cart) |
 
 ## `@synui/renderer`
@@ -45,6 +47,12 @@ The CDN script (`synui.js`) puts the same `SynUI` on `window` and loads the rest
 | `loadBlocks`, `loadAllBlocks` | Fetch built-in blocks' code before reading them | [extending.md](extending.md) |
 
 Built-in blocks register as their code is loaded: when a page uses them, or with `loadBlocks`.
+
+## `@synui/renderer/feed`
+
+`siteFeed`, `FeedConfig`, `FeedFrame`, `FeedTransport`, `SiteFeed`, `measure`, `viewportOf`, `issuesOf`, `summaryOf`,
+`screenshot`, `wireframeOf` and the shapes `Box`, `Issue`, `Shot`, `Sight`, `Device`, `Viewport`. The site must be drawn
+with `feed` (or the internal `marked`), so blocks carry their file and id.
 
 ## `@synui/renderer/ui`
 
@@ -63,6 +71,9 @@ canvas iframe), plus `cn`. shadcn components on Radix.
 | `SiteLoader`, `mergeApis` | The `loader` config (the site to edit); merging the `apis` list into a registry | [builder.md](builder.md) |
 | `TemplateLibrary`, `TemplatePack` | One `templates` entry (`url` / `load` / `json`); a library as one JSON | [../site/libraries.md](../site/libraries.md#in-the-builder) |
 | `lintSite`, `Suggestion` | Checks | [site/checks.md](../site/checks.md) |
+| `lintScripts(files)`, `SCRIPT_CHECK` | The scripts the browser can't read, each with its line; for a host that checks before it publishes | [site/checks.md](../site/checks.md) |
+| `agentTools`, `AgentTools`, `ToolsConfig`, `ToolSpec`, `ToolAnswer`, `RemoteConfig`, `RemoteGuest` | The open site as tools for an agent outside | [agents.md](agents.md) |
+| `reviewOf`, `reviewText`, `Review`, `Finding` | A design judged from its measurements | [agents.md](agents.md#the-design-review) |
 | `openLibrary`, `bundleOf`, `codeIn`, `LIBRARY_KINDS`, `KIND_NAMES`, `LibraryFile`, `LibraryItem`, `LibraryItemKind`, `LibraryRef`, `LoadedLibrary`, `LibrarySource`, `Bundle`, `PageSetFile` | Libraries | [site/libraries.md](../site/libraries.md) |
 | `AppBlock` | One of the app's own custom blocks (`blocks`) | [../site/custom-blocks.md](../site/custom-blocks.md) |
 | `Only`, `PageRule`, `Limits`, `limitsFor` | `options.only` and `options.rules`: what the builder offers, per page | [builder.md](builder.md) |

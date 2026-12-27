@@ -8,13 +8,13 @@ every site installs it (or loads it from a CDN) — and **`@synui/builder`** —
 only the app that edits sites. Three groups of docs: **Host** (putting them in an app), **Site** (the files a
 site is made of — for people, the builder and AI alike) and **Develop** (changing them).
 
-Version: **5.4.0** — see [../CHANGELOG.md](../CHANGELOG.md).
+Version: **5.5.0** — see [../CHANGELOG.md](../CHANGELOG.md).
 
 ---
 
 ## Host — using the packages in an app
 
-`@synui/renderer` (`/core`, `/ui`, `/styles.css`, `/fonts.css`) · `@synui/builder` (`/styles.css`) · the CDN script (`synui.js`, `synui.css`)
+`@synui/renderer` (`/core`, `/ui`, `/feed`, `/styles.css`, `/fonts.css`) · `@synui/builder` (`/styles.css`) · the CDN script (`synui.js`, `synui.css`)
 
 | File | Covers | ~tok |
 | --- | --- | ---: |
@@ -23,6 +23,7 @@ Version: **5.4.0** — see [../CHANGELOG.md](../CHANGELOG.md).
 | [host/builder.md](host/builder.md) | `SynUIBuilder(config)` (private, peer of the renderer): the site being edited (`loader` — `baseURL` + `manifest`, optional), the app's modules: `apis` (its API list, merged into the site's registry), `templates` (url / loader API / `load` / `json`), `mediaAPI` (a full URL); `target` an element, `onSave`, `onPublish`, `options` — the object's members, saving, publishing, what the person sees — ships in `@synui/builder`'s docs only | 1500 |
 | [host/media.md](host/media.md) | The `mediaAPI` config (build time, all media public): a CRUD `url` with `dir` and `headers`, your own functions and their types, the in-page default, the panels it adds — ships in `@synui/builder`'s docs only | 1390 |
 | [host/ai.md](host/ai.md) | The builder's `ai` config: an AI endpoint (`url` or `complete`; your server holds the key) adds an Assistant that edits the site as undoable steps or builds one from a brief; the JSON protocol (`query`, `ops`, `look`, `remember`, `needs`), sessions (reopened, continued, undone later), memory (a rebuilt index + kept lessons — no weights), the look at a page (wireframe, boxes, issues, three devices), `app.agent()`, `SynUIAgent` — ships in `@synui/builder`'s docs only | 1500 |
+| [host/agents.md](host/agents.md) | Agents outside the builder: `remote` (a chatbot over MCP, a script) with the tools `start`, `design_guide`, `query`, `edit`, `look`, `review`, `watch`, `undo`; the design review; the live feed (`feed`, `@synui/renderer/feed`) — ships in `@synui/builder`'s docs only | 1150 |
 | [host/cdn.md](host/cdn.md) | The renderer as one script: `SynUI({ target, baseURL }).render()` in any HTML page, the `#syn-boot` block (always into `#root`), prerendering (`__synReady`), `npm run release` | 680 |
 | [host/extending.md](host/extending.md) | `defineBlock`, `BlockDef`, `FieldSpec`, `BlockRenderProps`, hooks, rules a block follows | 930 |
 | [host/exports.md](host/exports.md) | Every export of both packages, entry by entry, with its doc | 1270 |
