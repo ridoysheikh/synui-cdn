@@ -34,20 +34,22 @@ for everyone asking at once. `drop(tag)` forgets every value with that tag.
 
 ## The page to write
 ```html
+<link rel="modulepreload" href="<release>app.js">        <!-- and the rest of this page's scripts -->
 <link rel="preload" …>                                   <!-- page.head -->
 <style data-href="<release>synui.css">…</style>          <!-- or the site's parts, each under its own address -->
 <div id="root" data-syn-ssr>…page.html…</div>             <!-- nothing else inside, not a space -->
 <script id="syn-boot" type="application/json">{ "baseURL": "…", "options": {
   "release": "<release>", "files": { … }, "vars": { … }, "server": { "data": …, "at": 1790000000000 } } }</script>
-<script>/* inline.js */</script>
+<script src="<release>synui.js" defer></script>
 ```
-- `inline.js` (`release.json` → `inline`) is the whole renderer as one classic script that fetches no other code.
-  Written into the page, escape `</script` and `<!--`, and run it after the first paint so it never delays it.
+- The script is the same one every page loads (`cdn.md`): cached, and only the blocks a page uses. Preload them from
+  `release.json`: `app`, and `files[blocks[type]].js` for each block type on the page. Don't write it into the HTML:
+  the browser can't cache it there and runs it as one long task.
 - `files`: every file `source` was asked for, so nothing is fetched before the page is taken over.
 - The npm package does the same: `SynUI(config).render()` on a target marked `data-syn-ssr` hydrates it.
 
 ## What the first draw shows
 The visitor is nobody yet: an empty cart, signed out, saved state at its start; these come in right after.
-Entrance movements are off for what is on screen. Blocks that depend on the screen's width start as on a phone.
+Entrance movements are off for what is on screen. A carousel is sized by CSS; other blocks that depend on the screen's width start as on a phone.
 A page for one visitor (a cart, an account) is better left to the browser. Data older than 60 s (`at`) is asked for
 again after the takeover.
