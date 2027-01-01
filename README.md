@@ -1,4 +1,4 @@
-# SynUI renderer — CDN &nbsp;`v5.5.1`
+# SynUI renderer — CDN &nbsp;`v5.6.0`
 
 The built files of `@synui/renderer`: render a SynUI site in any HTML page — no npm, no bundler. This repo holds
 only the released files (`dist/`) and the docs; each version is a tag.
@@ -15,7 +15,7 @@ A page links no stylesheet: the renderer loads it — the site's own parts, page
 ```html
 <div id="app"></div>
 
-<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.5.1/dist/synui.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.6.0/dist/synui.js"></script>
 <script>
   SynUI({ target: document.getElementById("app"), baseURL: "https://s3.example.com/bucket/site-id/" }).render()
 </script>
@@ -27,10 +27,10 @@ own, a boot block — the same config as JSON, rendered into `#root`:
 ```html
 <div id="root"></div>
 <script type="application/json" id="syn-boot">{"baseURL": "https://s3.example.com/bucket/site-id/"}</script>
-<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.5.1/dist/synui.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ridoysheikh/synui-cdn@5.6.0/dist/synui.js"></script>
 ```
 
-Always pin the version in the URL (`@5.5.1`): a released version never changes, so it can be cached
+Always pin the version in the URL (`@5.6.0`): a released version never changes, so it can be cached
 forever. Move a page to a new renderer by changing the version in its two URLs.
 
 Docs: [docs/INDEX.md](docs/INDEX.md) — start with [docs/host/cdn.md](docs/host/cdn.md) and
